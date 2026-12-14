@@ -340,7 +340,7 @@ td.nec{font-weight:700;color:var(--c-fio)}
 /* lista em cartões (telemóvel) */
 .mlist{display:none}
 @media (max-width:720px){
-  .card.tw:has(>.tbl){display:none}
+  .card.tw:has(+.mlist){display:none}
   .mlist{display:flex;flex-direction:column;gap:10px}
   .mc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px 10px 16px;box-shadow:inset 6px 0 0 var(--line);cursor:pointer;display:flex;flex-direction:column;gap:6px}
   .mc.st-b{box-shadow:inset 6px 0 0 var(--bad)}.mc.st-w{box-shadow:inset 6px 0 0 #E0A21A}.mc.st-o{box-shadow:inset 6px 0 0 var(--ok)}
@@ -531,6 +531,22 @@ td{border-bottom-color:var(--line2)}
   .mc .mn{font-size:16px;font-weight:700}
   .mc .ma{border-top:1px dashed var(--line)}
   .kpis{gap:10px}.kpi{padding:12px 14px}.kpi .v{font-size:21px}
+}
+
+/* tabelas dos separadores Stock, Lotes e Quebras no telemóvel: uma linha = um cartão */
+@media (max-width:720px){
+  .card.tw{overflow:visible}
+  .tbl.rt,.tbl.rt tbody{display:block;width:100%;min-width:0}
+  .tbl.rt thead{display:none}
+  .tbl.rt tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .tbl.rt tr.grp,.tbl.rt tr.tot{display:flex;justify-content:space-between;gap:10px;align-items:baseline;background:var(--surface2);padding:10px 14px}
+  .tbl.rt td{display:flex;flex-direction:column;gap:1px;min-width:0;border:0!important;padding:0!important;background:transparent!important;text-align:left!important;white-space:normal;overflow-wrap:anywhere;font-size:13.5px;box-shadow:none!important}
+  .tbl.rt tr.grp td,.tbl.rt tr.tot td{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 6px}
+  .tbl.rt tr.grp{flex-wrap:wrap}
+  .tbl.rt tr.grp .pill{white-space:nowrap;flex:none}
+  .tbl.rt td[data-l]::before{content:attr(data-l);font-size:9.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .tbl.rt td[data-l=""]::before{content:none}
+  .tbl.rt td[data-w]{grid-column:1/-1}
 }
 </style>
 <script src="config.js"></script>
@@ -1656,6 +1672,20 @@ root.addEventListener('keydown',e=>{
 boot().catch(e=>{console.error(e);S.ready=true;setStatus('err','Erro ao carregar');route()});
 })();
 
+/* tabelas empilhadas no telemóvel: cada célula ganha a legenda da sua coluna (o CSS só as usa em ecrãs estreitos) */
+(function(){
+  const view=document.getElementById('view');if(!view)return;let busy=false;
+  function run(){if(busy)return;busy=true;
+    try{view.querySelectorAll('table.tbl').forEach(t=>{
+      const card=t.closest('.card.tw');if(card&&card.nextElementSibling&&card.nextElementSibling.classList.contains('mlist'))return;
+      const hs=[...t.querySelectorAll('thead th')].map(h=>h.textContent.replace(/\s+/g,' ').trim());if(!hs.length)return;
+      if(!t.classList.contains('rt'))t.classList.add('rt');
+      t.querySelectorAll('tbody tr').forEach(tr=>{if(tr.classList.contains('grp')||tr.classList.contains('tot'))return;
+        [...tr.children].forEach((td,i)=>{if(td.colSpan>1)return;const l=hs[i]||'';if(td.dataset.l!==l)td.dataset.l=l;
+          if(td.textContent.trim().length>15){if(td.dataset.w!=='1')td.dataset.w='1'}else if(td.dataset.w)delete td.dataset.w})})
+    })}finally{busy=false}}
+  new MutationObserver(run).observe(view,{childList:true,subtree:true});run();
+})();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
