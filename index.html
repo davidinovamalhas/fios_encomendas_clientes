@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>feitio_encomendas</title>
 <link rel="manifest" href="manifest.webmanifest?v=3">
-<meta name="theme-color" content="#0B6E7C">
+<meta name="theme-color" content="#0F2B31">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="shortcut icon" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="icon-192.png?v=3">
@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="feitio_encomendas">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: barra superior fixa + área de trabalho larga; tabelas editáveis tipo folha de cálculo, resultados em cartões e tabelas */
 :root{
@@ -357,19 +357,194 @@ td.nec{font-weight:700;color:var(--c-fio)}
   .kpis{grid-template-columns:1fr 1fr;gap:8px}.kpi{padding:10px}.kpi .v{font-size:20px}
   .filters input[type=search]{flex:1 1 100%;max-width:none}.filters select{flex:1 1 100%}
 }
+
+/* ================= TEMA 2026 — "linho e tinta" =================
+   Barra lateral escura (PC) / barra de separadores em baixo (telemóvel), fundo quente, cartões suaves.
+   Só visual: os dados e os cálculos não mudam. */
+:root{
+  --bg:#F4F1EA; --surface:#FFFFFF; --surface2:#FAF8F4; --ink:#1B2528; --muted:#667276;
+  --line:#E2DDD2; --line2:#EDE9E0; --accent:#0B6E7C; --accent-ink:#FFFFFF; --accent-soft:#DDF0F2;
+  --ok:#17805A; --ok-soft:#DDF3EA; --warn:#A8690A; --warn-soft:#FCEFD3; --bad:#C0352B; --bad-soft:#FCE4E1;
+  --c-art:#6F52BF; --c-art-soft:#ECE6F9; --c-fio:#2F66C9; --c-fio-soft:#E3ECFB; --c-dev:#B8741B; --c-dev-soft:#FBEBD3; --c-mal:#1A8A64; --c-mal-soft:#DDF3EA;
+  --c-pre:#C45E2F; --c-pre-soft:#FBE6DB;
+  --sb:#0F2B31; --sb-ink:#C9DADD; --sb-mut:#7F9BA0; --sb-on:rgba(255,255,255,.10); --sbw:240px;
+  --shadow:0 1px 2px rgba(40,34,20,.05),0 8px 24px -12px rgba(40,34,20,.14);
+  --f-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-head:'Fraunces','Iowan Old Style',Georgia,serif;
+  --f-mono:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1618; --surface:#162124; --surface2:#1B282C; --ink:#E7EFF0; --muted:#93A5A9;
+  --line:#2B3C41; --line2:#223237; --accent:#4DB4C3; --accent-ink:#06242A; --accent-soft:#163339;
+  --ok:#52C28A; --ok-soft:#13301F; --warn:#E3A93B; --warn-soft:#38290B; --bad:#FF8A80; --bad-soft:#3E1714;
+  --c-art:#B3A6F0; --c-art-soft:#2A2547; --c-fio:#7DB6F2; --c-fio-soft:#14304F; --c-dev:#E3A93B; --c-dev-soft:#3A2B0C; --c-mal:#52C28A; --c-mal-soft:#12301F; --c-pre:#F0A060; --c-pre-soft:#3A230F;
+  --sb:#0A1A1E; --sb-ink:#C3D6D9; --sb-mut:#6F8A8F; --shadow:0 1px 2px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{
+  --bg:#0E1618; --surface:#162124; --surface2:#1B282C; --ink:#E7EFF0; --muted:#93A5A9;
+  --line:#2B3C41; --line2:#223237; --accent:#4DB4C3; --accent-ink:#06242A; --accent-soft:#163339;
+  --ok:#52C28A; --ok-soft:#13301F; --warn:#E3A93B; --warn-soft:#38290B; --bad:#FF8A80; --bad-soft:#3E1714;
+  --c-art:#B3A6F0; --c-art-soft:#2A2547; --c-fio:#7DB6F2; --c-fio-soft:#14304F; --c-dev:#E3A93B; --c-dev-soft:#3A2B0C; --c-mal:#52C28A; --c-mal-soft:#12301F; --c-pre:#F0A060; --c-pre-soft:#3A230F;
+  --sb:#0A1A1E; --sb-ink:#C3D6D9; --sb-mut:#6F8A8F; --shadow:0 1px 2px rgba(0,0,0,.4)}
+body{font-size:14px;letter-spacing:-.003em;-webkit-font-smoothing:antialiased}
+body::before{background:var(--surface)}
+h1,h2{font-family:var(--f-head);font-weight:600;letter-spacing:-.02em}
+h1{font-size:32px;line-height:1.1}
+h2{font-size:18px}
+h3{font-family:var(--f-body);letter-spacing:.07em}
+main.wrap{max-width:1900px;padding-inline:clamp(14px,1.9vw,40px)}
+main{padding-block:30px 70px}
+.pagehead{margin-bottom:22px;align-items:flex-end}
+.sub{font-size:14px}
+
+/* --- navegação --- */
+.brand{display:flex;align-items:center;gap:11px;margin:0}
+.brand .logo{width:38px;height:38px;border-radius:11px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.brand .bt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand b{font-family:var(--f-head);font-size:17px;font-weight:600;letter-spacing:-.01em}
+.brand small{font-size:11.5px;margin-top:2px}
+nav a svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav a .sh{display:none}
+@media (min-width:761px){
+  body{padding-left:var(--sbw)}
+  .top{position:fixed;inset:0 auto 0 0;width:var(--sbw);background:var(--sb);border:0;z-index:30;color:var(--sb-ink)}
+  .top .wrap{height:100%;max-width:none;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:6px;padding:24px 14px 18px}
+  .brand{color:#fff;padding:0 6px 18px;border-bottom:1px solid rgba(255,255,255,.09);margin-bottom:10px}
+  .brand small{color:var(--sb-mut)}
+  nav{flex-direction:column;gap:3px;flex-wrap:nowrap}
+  nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:11px;color:var(--sb-ink);font-weight:500;font-size:14px}
+  nav a:hover{background:rgba(255,255,255,.06);color:#fff}
+  nav a[aria-current="page"]{background:var(--sb-on);color:#fff;box-shadow:inset 3px 0 0 #3FC1D2}
+  #logout{margin:auto 0 0;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:var(--sb-ink);justify-content:center}
+  #logout:not([hidden])+.status{margin-top:8px}
+  .status{margin:auto 0 0;color:var(--sb-mut);font-size:12px;padding:0 6px;align-items:flex-start;line-height:1.3}
+  .status .dot{margin-top:4px;flex:none}
+}
+@media (min-width:761px) and (max-width:1679px){
+  :root{--sbw:88px}
+  .top .wrap{padding:18px 8px 14px}
+  .brand{justify-content:center;padding:0 0 14px}.brand .bt{display:none}
+  nav a{flex-direction:column;justify-content:center;gap:4px;padding:10px 2px 9px;font-size:10.5px;line-height:1.15;text-align:center;font-weight:600}
+  nav a svg{width:22px;height:22px}
+  nav a .lg{display:none}nav a .sh{display:inline}
+  #logout{font-size:0;padding:9px 4px}#logout::before{content:"Sair";font-size:11.5px}
+  .status{justify-content:center;padding:0;flex-direction:column;align-items:center;text-align:center;font-size:10.5px;gap:4px}
+  .status .dot{margin-top:0}
+  .status:has(.dot:not(.e):not(.p)) span:last-child{display:none}
+}
+@media (max-width:760px){
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  .top .wrap{padding:10px 16px;gap:8px 10px;flex-wrap:wrap}
+  .brand .logo{width:32px;height:32px;border-radius:9px}.brand b{font-size:16px}.brand small{display:none}
+  #logout{margin-left:auto}
+  .status{margin-left:auto;font-size:11.5px;flex:1 0 100%;margin-top:-2px}
+  #logout:not([hidden])~.status,.status{margin-left:0}
+  .status:has(.dot:not(.e):not(.p)){display:none}
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:35;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--surface);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px -12px rgba(0,0,0,.25)}
+  nav a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 6px;border-radius:12px;font-size:10.5px;line-height:1.1;text-align:center;color:var(--muted);font-weight:600}
+  nav a svg{width:22px;height:22px}
+  nav a .lg{display:none}nav a .sh{display:inline}
+  nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  h1{font-size:26px}
+  main{padding-block:18px 24px}
+}
+@media print{body{padding:0!important}}
+
+/* --- botões, campos --- */
+.btn{border-radius:10px;padding:8px 14px;font-weight:600;border-color:var(--line);background:var(--surface);box-shadow:0 1px 0 rgba(40,34,20,.04)}
+.btn:hover{border-color:var(--muted)}
+.btn.pri{background:var(--accent);border-color:var(--accent);box-shadow:0 6px 14px -8px var(--accent)}
+.btn.sm{padding:5px 11px;border-radius:9px}
+.x{border-radius:8px}
+.cell{border-radius:9px}.fld .cell{border-radius:10px}
+.filters input,.filters select,.dform input,.dform select{border-radius:10px;padding:9px 12px}
+.filters{gap:10px;margin-bottom:16px}
+.seg{border-radius:11px;background:var(--surface2);padding:3px;gap:2px;overflow:visible}
+.seg button{border-radius:8px;padding:6px 13px;font-weight:600}
+.seg button+button{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--accent);box-shadow:0 1px 3px rgba(40,34,20,.14)}
+
+/* --- cartões e indicadores --- */
+.card{border-radius:var(--r);border-color:var(--line);box-shadow:var(--shadow)}
+.kpis{gap:14px;margin-bottom:22px}
+.kpi{--kc:var(--accent);border:1px solid var(--line);border-top:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
+.kpi .l{font-size:11.5px;letter-spacing:.07em;display:flex;align-items:center;gap:8px}
+.kpi .l::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--kc);flex:none}
+.kpi .v{font-family:var(--f-body);font-size:26px;font-weight:700;letter-spacing:-.03em;margin-top:8px}
+.kpi .v small{font-size:13px;font-weight:500;letter-spacing:0}
+.kpi.ok{--kc:var(--ok);border-top-color:var(--line)}.kpi.bad{--kc:var(--bad);border-top-color:var(--line)}
+.kpis>.kpi:nth-child(1){--kc:var(--c-mal)}.kpis>.kpi:nth-child(2){--kc:var(--c-fio)}.kpis>.kpi:nth-child(3){--kc:var(--c-art)}.kpis>.kpi:nth-child(4){--kc:var(--c-dev)}.kpis>.kpi:nth-child(5){--kc:var(--c-pre)}
+.kpis>.kpi.bad{--kc:var(--bad)}.kpis>.kpi.ok{--kc:var(--ok)}
+#sec-res .kpi:nth-child(n),#sec-prev .kpi:nth-child(n),#sec-res .kpi.bad:nth-child(n),#sec-prev .kpi.ok:nth-child(n),#sec-prev .kpi.bad:nth-child(n){border-top-color:var(--line)}
+#sec-prev .kpi{--kc:var(--c-pre)}#sec-prev .kpi.ok{--kc:var(--ok)}#sec-prev .kpi.bad{--kc:var(--bad)}
+.pill{padding:3px 10px;border-radius:11px;font-size:11.5px;font-weight:600}
+.warn{border-radius:10px}
+
+/* --- tabelas --- */
+th,.card.sec .tbl thead th,.blk .ed thead th,.art .ed thead th{background:transparent;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.04em;border-bottom:1px solid var(--line)}
+td{border-bottom-color:var(--line2)}
+.tbl tbody tr:nth-child(even):not(.g0):not(.g1):not(.grp):not(.tot) td{background:transparent}
+.tbl tr.g1 td{background:var(--surface2)}
+.tbl tr.gs td{border-top:1px solid var(--line)}
+.tbl .tot td,.tbl .grp td{background:var(--surface2);border-top:1px solid var(--line);font-weight:700}
+.tbl td.st-b{box-shadow:inset 4px 0 0 var(--bad)}.tbl td.st-w{box-shadow:inset 4px 0 0 #E0A21A}.tbl td.st-o{box-shadow:inset 4px 0 0 var(--ok)}.tbl td.st-f{box-shadow:inset 4px 0 0 var(--line)}
+.tbl td.st-b,.tbl td.st-w,.tbl td.st-o,.tbl td.st-f{padding-left:14px}
+.num,.enc{font-feature-settings:"tnum" 1}
+.enc{font-weight:600}.refc{font-weight:500}
+.tbl td .trunc{min-width:150px}
+@media (max-width:1500px){th{font-size:10.5px;letter-spacing:.03em}}
+.bar{height:5px;border-radius:3px}.bar i{border-radius:3px}
+
+/* --- detalhe da encomenda --- */
+.card.sec{border-left:1px solid var(--line)}
+.card.sec>.hd{background:transparent;border-bottom:1px solid var(--line2);padding:15px 20px}
+.card.sec>.hd h2{color:var(--ink);display:flex;align-items:center;gap:10px}
+.card.sec>.hd h2::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--sc);flex:none}
+.blk{border:1px solid var(--line);border-left-width:1px;border-radius:12px}
+.blk>.bh{background:var(--surface2);border-bottom:1px solid var(--line2);padding:10px 14px}
+.blk>.bh h3{color:var(--ink);display:flex;align-items:center;gap:8px}
+.blk>.bh h3::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sc)}
+.art{border-color:var(--line);border-radius:12px}
+.art .ah{background:var(--surface2);border-bottom:1px solid var(--line2)}
+.art .ah .fld label{color:var(--muted)}
+.ed tr.ent td,.ed tr.ent:nth-child(even) td{background:color-mix(in srgb,var(--c-fio-soft) 38%,var(--surface))}
+.ed tr.mal td,.ed tr.mal:nth-child(even) td{background:color-mix(in srgb,var(--c-mal-soft) 38%,var(--surface))}
+.ed tr.dev td{background:color-mix(in srgb,var(--c-dev-soft) 70%,var(--surface))}
+.ed tr td{border-bottom:1px solid var(--surface)}
+
+.x[data-add=entg1]{color:var(--c-fio)}
+.mc .mf .prov{font-size:9.5px;margin-left:2px}
+/* --- diálogos, avisos --- */
+.dlg{border-radius:18px;border:0;box-shadow:0 24px 60px -12px rgba(10,25,30,.5)}
+.dlg::backdrop{background:rgba(10,28,33,.5);backdrop-filter:blur(3px)}
+.dform{padding:22px;gap:16px}.dform h2{font-size:20px}
+.pkpop{border-radius:12px;border-width:1px;box-shadow:0 18px 40px -10px rgba(10,25,30,.4)}
+.toast{border-radius:12px;font-weight:500}
+.login{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow)}
+
+/* --- lista em cartões (telemóvel) --- */
+@media (max-width:720px){
+  .mlist{gap:12px}
+  .mc,.mc.st-b,.mc.st-w,.mc.st-o{box-shadow:var(--shadow);border-radius:16px;border:1px solid var(--line);border-left:5px solid var(--line);padding:13px 14px}
+  .mc.st-b{border-left-color:var(--bad)}.mc.st-w{border-left-color:#E0A21A}.mc.st-o{border-left-color:var(--ok)}
+  .mc .mn{font-size:16px;font-weight:700}
+  .mc .ma{border-top:1px dashed var(--line)}
+  .kpis{gap:10px}.kpi{padding:12px 14px}.kpi .v{font-size:21px}
+}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div class="brand">feitio_encomendas <small>encomendas · fio · malha</small></div>
+  <div class="brand"><img class="logo" src="icon-192.png?v=3" alt=""><div class="bt"><b>feitio_encomendas</b><small>encomendas · fio · malha</small></div></div>
   <nav id="nav" aria-label="Secções">
-    <a href="#encomendas" data-v="list">Encomendas</a>
-    <a href="#stock" data-v="stock">Stock de fios</a>
-    <a href="#lotes" data-v="lotes">Lotes</a>
-    <a href="#quebras" data-v="quebras">Quebras</a>
-    <a href="#dados" data-v="dados">Dados e cálculos</a>
+    <a href="#encomendas" data-v="list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg><span>Encomendas</span></a>
+    <a href="#stock" data-v="stock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span class="lg">Stock de fios</span><span class="sh">Stock</span></a>
+    <a href="#lotes" data-v="lotes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Lotes</span></a>
+    <a href="#quebras" data-v="quebras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></svg><span>Quebras</span></a>
+    <a href="#dados" data-v="dados"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span class="lg">Dados e cálculos</span><span class="sh">Dados</span></a>
   </nav>
   <button class="btn sm" type="button" id="logout" hidden>Terminar sessão</button>
   <div class="status" id="status" aria-live="polite"><span class="dot p"></span><span>A carregar…</span></div>
@@ -873,14 +1048,14 @@ function renderMov(){
   const fioList=a=>{const n=[...yn];if(a&&key(a)&&!n.some(x=>key(x)===key(a)))n.push(a);return n};
   const artList=o.artigos.map(a=>({v:a.id,l:a.nome||'(sem nome)'}));
   $('#sec-mov').innerHTML='<div class="hd"><h2>Movimentos</h2><span class="muted">Fio entregue pelo cliente, fio devolvido e malha entregue.</span></div><div class="bd stack">'+
-  '<div class="blk blk-fio"><div class="bh"><h3>Entradas e devoluções de fio</h3><span class="sp" style="flex:1"></span><button class="btn sm c-fio" type="button" data-add="ent">+ Entrada de fio</button><button class="btn sm c-dev" type="button" data-add="dev">+ Devolução de fio</button><button class="btn sm" type="button" data-print="custom" title="Etiqueta A5 em que escolhe o peso (por exemplo, para devolver fio)">Etiqueta com peso à escolha</button></div>'+
-  '<div class="tw card" style="box-shadow:none"><table class="ed"><thead><tr><th style="width:10%">Tipo</th><th style="width:13%">Guia</th><th style="width:12%">Data</th><th style="width:18%">Fio</th><th style="width:14%">Lote</th><th class="r" style="width:9%">Qtd (kg)</th><th class="r" style="width:6%" title="Número de paletes recebidas">Paletes</th><th style="width:8%">Nota</th><th style="width:7%"></th><th style="width:3%"></th></tr></thead><tbody>'+
+  '<div class="blk blk-fio"><div class="bh"><h3>Entradas e devoluções de fio</h3><span class="sp" style="flex:1"></span><button class="btn sm c-fio" type="button" data-add="ent">+ Entrada de fio</button>'+(yn.length>1?'<button class="btn sm c-fio" type="button" data-add="entg" title="Lançar de uma só vez vários fios que vêm na mesma guia">+ Guia com vários fios</button>':'')+'<button class="btn sm c-dev" type="button" data-add="dev">+ Devolução de fio</button><button class="btn sm" type="button" data-print="custom" title="Etiqueta A5 em que escolhe o peso (por exemplo, para devolver fio)">Etiqueta com peso à escolha</button></div>'+
+  '<div class="tw card" style="box-shadow:none"><table class="ed"><thead><tr><th style="width:10%">Tipo</th><th style="width:13%">Guia</th><th style="width:12%">Data</th><th style="width:18%">Fio</th><th style="width:14%">Lote</th><th class="r" style="width:9%">Qtd (kg)</th><th class="r" style="width:6%" title="Número de paletes recebidas">Paletes</th><th style="width:6%">Nota</th><th style="width:7%"></th><th style="width:5%"></th></tr></thead><tbody>'+
   (o.entradas.length?o.entradas.map(e=>'<tr class="'+(e.tipo==='devolucao'?'dev':'ent')+'">'+
     '<td>'+SEL('e',e.id,'tipo',e.tipo==='devolucao'?'devolucao':'entrada',[{v:'entrada',l:'Entrada'},{v:'devolucao',l:'Devolução'}],{label:'Tipo'})+'</td>'+
     '<td>'+I('e',e.id,'guia',e.guia,{label:'Guia'})+'</td><td>'+I('e',e.id,'data',e.data,{t:'d',label:'Data'})+'</td>'+
     '<td>'+SEL('e',e.id,'fio',e.fio||'',[{v:'',l:'— escolher fio —'},...fioList(e.fio).map(n=>({v:n,l:n}))],{label:'Fio'})+'</td>'+
     '<td>'+I('e',e.id,'lote',e.lote,{pick:'ent',label:'Lote'})+'</td><td>'+I('e',e.id,'qtd',e.qtd,{t:'n',label:'Quantidade kg'})+'</td><td>'+(e.tipo==='devolucao'?'':I('e',e.id,'paletes',e.paletes,{t:'n',label:'Número de paletes',ph:'1'}))+'</td><td>'+I('e',e.id,'nota',e.nota,{label:'Nota'})+'</td><td><button class="btn sm" type="button" data-print="label" data-id="'+esc(e.id)+'" title="Imprimir etiqueta A5">Etiqueta</button></td>'+
-    '<td><button class="x" type="button" aria-label="Eliminar linha" data-del="ent" data-id="'+esc(e.id)+'">✕</button></td></tr>').join(''):'<tr><td colspan="10" class="muted" style="padding:14px 10px">Sem movimentos de fio. Use “+ Entrada de fio” quando o cliente entregar fio.</td></tr>')+
+    '<td style="white-space:nowrap">'+(yn.length>1?'<button class="x" type="button" aria-label="Adicionar outro fio nesta guia" title="Adicionar outro fio nesta guia" data-add="entg1" data-id="'+esc(e.id)+'">＋</button>':'')+'<button class="x" type="button" aria-label="Eliminar linha" data-del="ent" data-id="'+esc(e.id)+'">✕</button></td></tr>').join(''):'<tr><td colspan="10" class="muted" style="padding:14px 10px">Sem movimentos de fio. Use “+ Entrada de fio” quando o cliente entregar fio.</td></tr>')+
   '</tbody></table></div></div>'+
   '<div class="blk blk-mal"><div class="bh"><h3>Saídas de malha</h3><span style="flex:1"></span>'+(o.artigos.length>1?'<button class="btn sm c-mal" type="button" data-add="guia" title="Lançar de uma só vez vários artigos na mesma guia">+ Guia com vários artigos</button>':'')+'<button class="btn sm c-mal" type="button" data-add="mal">+ Saída de malha</button></div>'+
   '<div class="tw card" style="box-shadow:none"><table class="ed"><thead><tr><th style="width:13%">Guia</th><th style="width:14%">Data</th><th style="width:24%">Artigo</th><th style="width:22%">Lote(s) de fio</th><th class="r" style="width:8%">Qtd (kg)</th><th style="width:12%">Nota</th><th style="width:7%"></th></tr></thead><tbody>'+
@@ -994,6 +1169,35 @@ function openGuiaDlg(o){
   };
   d.showModal();const g=q('#gd-guia');if(g)g.focus();
 }
+/* ===== guia de entrada com vários fios ===== */
+function lastLote(o,fio){for(let i=o.entradas.length-1;i>=0;i--){if(key(o.entradas[i].fio)===key(fio)&&o.entradas[i].lote)return o.entradas[i].lote}return ''}
+function openEntDlg(o){
+  const old=$('#entdlg');if(old)old.remove();
+  const yn=yarnNames(o);if(!yn.length){toast('Indique primeiro os fios na composição dos artigos');return}
+  const d=document.createElement('dialog');d.id='entdlg';d.className='dlg';
+  d.innerHTML='<form method="dialog" class="dform"><h2>Guia de fio com vários fios</h2>'+
+   '<div class="dgrid" style="grid-template-columns:1fr 1.2fr 1fr"><label class="fld"><span>Tipo</span><select id="eg-tipo"><option value="entrada">Entrada de fio</option><option value="devolucao">Devolução de fio</option></select></label><label class="fld"><span>Guia</span><input type="text" id="eg-guia" placeholder="Ex.: 2326/1500"></label><label class="fld"><span>Data</span><input type="date" id="eg-data" value="'+esc(today())+'"></label></div>'+
+   '<div class="fld"><span>Fios desta guia (deixe a quantidade em branco nos que não vêm nela)</span>'+
+   '<table class="ed" style="margin-top:6px"><thead><tr><th>Fio</th><th>Lote</th><th class="r" style="width:100px">Qtd (kg)</th><th class="r eg-pal" style="width:80px" title="Número de paletes recebidas">Paletes</th></tr></thead><tbody>'+
+   yn.map((n,i)=>'<tr class="ent"><td style="font-weight:600">'+esc(n)+'</td><td><input class="cell" type="text" list="dl-lotes" data-g="lote" data-i="'+i+'" value="'+esc(lastLote(o,n))+'" placeholder="Lote"></td><td><input class="cell n" type="text" inputmode="decimal" data-g="qtd" data-i="'+i+'" placeholder="0"></td><td class="eg-pal"><input class="cell n" type="text" inputmode="numeric" data-g="pal" data-i="'+i+'" placeholder="1"></td></tr>').join('')+
+   '</tbody></table></div><div class="dact"><button class="btn" type="button" id="eg-cancel">Cancelar</button><button class="btn pri" type="button" id="eg-ok">Lançar guia</button></div></form>';
+  document.body.appendChild(d);
+  const q=x=>d.querySelector(x),close=()=>{try{d.close()}catch(e){}d.remove()};
+  const syncTipo=()=>d.querySelectorAll('.eg-pal').forEach(x=>x.style.visibility=q('#eg-tipo').value==='devolucao'?'hidden':'visible');
+  q('#eg-tipo').onchange=syncTipo;
+  q('#eg-cancel').onclick=close;
+  d.addEventListener('cancel',()=>setTimeout(()=>d.remove(),0));
+  q('#eg-ok').onclick=()=>{
+    const guia=q('#eg-guia').value.trim(),data=q('#eg-data').value||today(),tipo=q('#eg-tipo').value;
+    const lines=[];
+    yn.forEach((n,i)=>{const g=k=>d.querySelector('[data-g='+k+'][data-i="'+i+'"]').value;const qv=num(g('qtd'));
+      if(qv>0){const e={id:uid(),tipo,guia,data,fio:n,lote:g('lote').trim(),qtd:qv,nota:''};const pv=Math.round(num(g('pal')));if(tipo==='entrada'&&pv>1)e.paletes=pv;lines.push(e)}});
+    if(!lines.length){toast('Indique a quantidade de pelo menos um fio');return}
+    lines.forEach(l=>o.entradas.push(l));
+    close();structural(o,null);toast(lines.length+(lines.length===1?' linha lançada':' linhas lançadas')+' na guia '+(guia||'(sem número)'));
+  };
+  d.showModal();const g=q('#eg-guia');if(g)g.focus();
+}
 function onAdd(kind,el){
   const o=curOrder();if(!o)return;
   if(kind==='art'){const a={id:uid(),nome:'',qtd:null,qprev:2,fios:[{fio:'',pct:100}]};o.artigos.push(a);structural(o,'a:'+a.id+'::nome')}
@@ -1004,6 +1208,14 @@ function onAdd(kind,el){
     const lot=(()=>{for(let i=o.entradas.length-1;i>=0;i--){if(key(o.entradas[i].fio)===key(fio)&&o.entradas[i].lote)return o.entradas[i].lote}return ''})();
     const e={id:uid(),tipo:kind==='dev'?'devolucao':'entrada',guia:'',data:today(),fio,lote:lot,qtd:null,nota:''};o.entradas.push(e);structural(o,'e:'+e.id+'::guia')}
   else if(kind==='guia'){openGuiaDlg(o)}
+  else if(kind==='entg'){openEntDlg(o)}
+  else if(kind==='entg1'){
+    const base=o.entradas.find(x=>x.id===el.dataset.id);if(!base)return;
+    const yn=yarnNames(o),gk=String(base.guia||'').trim();
+    const used=new Set(o.entradas.filter(x=>x.tipo===base.tipo&&String(x.guia||'').trim()===gk).map(x=>key(x.fio)));
+    const fio=yn.find(n=>!used.has(key(n)))||yn.find(n=>key(n)!==key(base.fio))||yn[0]||'';
+    const e={id:uid(),tipo:base.tipo,guia:base.guia||'',data:base.data||today(),fio,lote:lastLote(o,fio),qtd:null,nota:''};
+    o.entradas.splice(o.entradas.indexOf(base)+1,0,e);structural(o,'e:'+e.id+'::qtd')}
   else if(kind==='malg'){
     const base=o.malha.find(x=>x.id===el.dataset.id);if(!base)return;
     const used=new Set(o.malha.filter(x=>String(x.guia||'').trim()===String(base.guia||'').trim()).map(x=>x.artigoId));
