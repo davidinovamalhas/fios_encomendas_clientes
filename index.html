@@ -550,6 +550,118 @@ td{border-bottom-color:var(--line2)}
   .tbl.rt td[data-l=""]::before{content:none}
   .tbl.rt td[data-w]{grid-column:1/-1}
 }
+
+/* --- separador Defeitos --- */
+.secgap{margin:26px 0 10px}
+.secgap2{margin-top:18px}
+.cbars{display:flex;align-items:flex-end;gap:6px;border-bottom:1px solid var(--line);padding-top:6px}
+.cb{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;border-radius:8px}
+.cb:hover{background:var(--surface2)}
+.cw{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;width:100%;height:162px}
+.cv{font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;margin-bottom:3px;min-height:14px}
+.cbar{display:block;width:100%;max-width:42px;background:var(--accent);border-radius:4px 4px 0 0}
+.cb.dim .cbar{opacity:.35}.cb.on .cbar{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}
+.cl{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--muted);padding:6px 0 4px;line-height:1.15}
+.cl small{font-size:9.5px;opacity:.8}
+.mx td.mxc{text-align:center;font-variant-numeric:tabular-nums}
+.mx th.r{text-align:center}
+.blk-oc{margin-top:4px}
+.blk-oc .bh h3::before{background:var(--c-dev)}
+@media (max-width:760px){
+  nav{grid-template-columns:repeat(6,1fr);gap:1px;padding-inline:3px}
+  nav a{font-size:9.5px;letter-spacing:-.01em}
+  nav a svg{width:21px;height:21px}
+  .cw{height:140px}.cb{border-radius:6px}.cbars{gap:2px}.cl{font-size:10px}.cv{font-size:10px}
+  .mx td.mxc{text-align:left!important}
+}
+
+@media (max-width:760px){
+  .ed.oc,.ed.oc tbody{display:block;width:100%}
+  .ed.oc thead{display:none}
+  .ed.oc tr{display:grid;grid-template-columns:1fr 1fr;gap:9px 10px;padding:13px 14px;border-bottom:1px solid var(--line)}
+  .ed.oc td{display:flex;flex-direction:column;gap:3px;padding:0;border:0;min-width:0;background:transparent!important}
+  .ed.oc td[data-l]::before{content:attr(data-l);font-size:9.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .ed.oc td[data-w]{grid-column:1/-1}
+  .ed.oc td:last-child{grid-column:1/-1;flex-direction:row;justify-content:flex-end}
+  .ed.oc .cell{min-height:40px}
+}
+
+/* ===== v8: topo fixo, janela de notas, cores mais fortes ===== */
+:root{--sc-on:#fff;--c-art:#6B3FB8;--c-art-soft:#EFE8FB;--c-fio:#14609E;--c-fio-soft:#E0EDF8;--c-dev:#C2410C;--c-dev-soft:#FDE9DC;--c-mal:#16794C;--c-mal-soft:#DCF2E6;--c-pre:#9A6A06;--c-pre-soft:#FBF0D0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sc-on:#10161A}}
+:root[data-theme="dark"]{--sc-on:#10161A}
+/* cabeçalhos de secção a cheio */
+.card.sec>.hd{background:var(--sc);border-bottom:0;padding:11px 18px}
+.card.sec>.hd h2{color:var(--sc-on)}
+.card.sec>.hd h2::before{background:var(--sc-on);opacity:.55}
+.card.sec>.hd .muted{color:var(--sc-on);opacity:.82}
+.card.sec>.hd .btn{background:var(--surface);color:var(--sc);border-color:transparent;font-weight:600}
+.card.sec>.hd .btn:hover{filter:brightness(.95)}
+.card.sec{border-left-width:0;border-top:0}
+.s-art>.bd,.s-mov>.bd{background:linear-gradient(var(--sc-soft),var(--sc-soft)) no-repeat top/100% 3px,var(--surface)}
+.art{border-color:var(--c-art)}
+/* topo fixo */
+.fixtop{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.fixtop .pagehead{margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;background:var(--sb,#0F2B31);color:#EAF3F2;border-radius:10px;padding:6px 12px}
+.fixtop .pagehead .back{margin:0;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.12);color:#fff;font-size:17px;text-decoration:none;flex:none}
+.fixtop .pagehead .back:hover{background:rgba(255,255,255,.22);color:#fff}
+.fixtop .ph-t{min-width:0;flex:1 1 220px}
+.fixtop .pagehead h1{color:#fff;font-size:19px;line-height:1.2;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fixtop .pagehead h1 .muted{color:#9FC9CB}
+.fixtop .pagehead .sub{color:#9FB9BA;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+.fixtop .pagehead .sp{display:none}
+.fixtop .pagehead .btn{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28);padding:5px 11px;min-height:32px;font-size:13px}
+.fixtop .pagehead .btn:hover{background:rgba(255,255,255,.2)}
+.fixtop .pagehead .btn.obsb{background:#E8833A;border-color:#E8833A;color:#1B1005;font-weight:700}
+.fixtop .pagehead .btn.obsb:hover{background:#F29550}
+.fixtop .pagehead .btn.danger{color:#FFB9AC;border-color:rgba(255,160,140,.5)}
+.fixtop .pagehead .btn.danger.arm{background:#C0392B;color:#fff;border-color:#C0392B}
+.fixtop .pagehead .seg{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)}
+.fixtop .pagehead .seg button{color:#CFE3E2;padding:4px 11px;min-height:28px}
+.fixtop .pagehead .seg button[aria-pressed="true"]{background:#fff;color:#0F2B31}
+.bdg{display:inline-block;min-width:18px;padding:0 5px;margin-left:5px;border-radius:9px;background:#1B1005;color:#FFD9B8;font-size:11.5px;line-height:18px;text-align:center;font-weight:700}
+/* dados compactos */
+.fixtop .s-dados>.hd{display:none}
+.fixtop .s-dados{border-left:6px solid var(--accent)!important;background:var(--accent-soft)}
+.fixtop .s-dados>.bd{padding:6px 12px 7px}
+.fixtop .s-dados .grid{display:grid;grid-template-columns:1fr 1.7fr 1fr 1fr 1fr 1.9fr;gap:6px 10px}
+.fixtop .s-dados .fld.w2{grid-column:auto}
+.fixtop .s-dados .fld label{font-size:10.5px;margin:0 0 2px;color:var(--accent);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.fixtop .s-dados .cell{min-height:28px;height:28px;padding-top:1px;padding-bottom:1px;font-size:13px}
+/* previsão compacta */
+.fixtop .s-prev{border-left:6px solid var(--c-pre)!important;background:var(--c-pre-soft)}
+.fixtop .s-prev>.hd{display:none}
+.fixtop .s-prev>.bd{padding:5px 12px 6px}
+.fixtop .s-prev .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.fixtop .s-prev .kpi{padding:3px 10px 4px;border-top-width:3px;box-shadow:none}
+.fixtop .s-prev .kpi .l{font-size:9.5px;letter-spacing:.05em}.fixtop .s-prev .kpi .l::before{display:none}
+.fixtop .s-prev .kpi .v{font-size:15px;margin-top:0;line-height:1.25}.fixtop .s-prev .kpi .v[style]{font-size:15px!important}
+.fixtop .s-prev .kpi .v small{font-size:10.5px}
+.fixtop .s-prev .kpi .n{font-size:10.5px;line-height:1.3;margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fixtop .s-prev>.bd>.muted{font-size:11.5px!important;margin-top:4px!important}
+@media (min-width:761px) and (min-height:700px){
+  .fixtop{position:sticky;top:0;z-index:25;background:var(--bg);padding:8px 0 10px;margin:-8px 0 14px;box-shadow:0 10px 12px -10px rgba(15,43,49,.45)}
+  html{scroll-padding-top:230px}
+}
+@media (max-width:1100px){.fixtop .s-dados .grid{grid-template-columns:1fr 1.5fr 1fr}.fixtop .s-prev .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){
+  .fixtop .s-dados .grid{grid-template-columns:1fr 1fr!important}.fixtop .s-dados .fld:nth-child(2),.fixtop .s-dados .fld.w2{grid-column:1/-1!important}
+  .fixtop .s-prev .kpis{grid-template-columns:1fr 1fr!important}.fixtop .s-prev .kpi .l::before{display:none}
+  .ovl-card>.hd .muted{display:none}
+  .fixtop .s-prev .kpi .n{white-space:normal}
+  .fixtop .pagehead h1{font-size:17px}
+}
+/* janela de notas */
+.ovl{display:none}
+.ovl.open{display:block;position:fixed;inset:0;z-index:1000}
+.ovl-bg{position:absolute;inset:0;background:rgba(10,24,28,.62);backdrop-filter:blur(2px)}
+.ovl-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1120px,95vw);max-height:90vh;overflow:auto;margin:0!important;border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.ovl-card>.hd{position:sticky;top:0;z-index:2;flex-wrap:wrap}
+.ovl-card>.hd .sp{flex:1}
+html.obs-open{overflow:hidden}
+.ovl .blk-oc{--sc:var(--c-dev);--sc-soft:var(--c-dev-soft)}
+.ovl .obs{min-height:180px}
+@media (max-width:760px){.ovl-card{width:100vw;height:100dvh;max-height:100dvh;top:0;left:0;transform:none;border-radius:0}}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -562,7 +674,8 @@ td{border-bottom-color:var(--line2)}
     <a href="#stock" data-v="stock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span class="lg">Stock de fios</span><span class="sh">Stock</span></a>
     <a href="#lotes" data-v="lotes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Lotes</span></a>
     <a href="#quebras" data-v="quebras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></svg><span>Quebras</span></a>
-    <a href="#dados" data-v="dados"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span class="lg">Dados e cálculos</span><span class="sh">Dados</span></a>
+    <a href="#defeitos" data-v="defeitos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><span>Defeitos</span></a>
+<a href="#dados" data-v="dados"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span class="lg">Dados e cálculos</span><span class="sh">Dados</span></a>
   </nav>
   <button class="btn sm" type="button" id="logout" hidden>Terminar sessão</button>
   <div class="status" id="status" aria-live="polite"><span class="dot p"></span><span>A carregar…</span></div>
@@ -674,13 +787,13 @@ const tone=d=>d==null?'':(d>0.5?'bad':(d>0.05?'warn':'ok'));
 
 /* ============ estado e armazenamento ============ */
 const S={orders:new Map(),view:'list',openId:null,ready:false,mode:'?',
-  f:{q:'',cli:'',atr:false,est:'aberta',scli:'',sest:'aberta',sall:false,lq:'',lcli:'',lmulti:false,qcli:'',qest:'',qtab:'fio'}};
+  f:{q:'',cli:'',atr:false,est:'aberta',scli:'',sest:'aberta',sall:false,lq:'',lcli:'',lmulti:false,qcli:'',qest:'',qtab:'fio',dmes:'',dcli:'',dtur:'',dmet:'n'}};
 const dirty=new Set(),timers=new Map(),chain=new Map();
 let sb=null;
 const LS='gestao-fios-encomendas-v1';
 const recent=new Map();
 const okText=()=>S.mode==='supabase'?'Guardado · Supabase':'Guardado só neste navegador';
-const normalize=o=>{o.artigos=Array.isArray(o.artigos)?o.artigos:[];o.artigos.forEach(a=>{a.fios=Array.isArray(a.fios)?a.fios:[]});o.entradas=Array.isArray(o.entradas)?o.entradas:[];o.malha=Array.isArray(o.malha)?o.malha:[];if(!o.estado)o.estado='aberta';return o};
+const normalize=o=>{o.artigos=Array.isArray(o.artigos)?o.artigos:[];o.artigos.forEach(a=>{a.fios=Array.isArray(a.fios)?a.fios:[]});o.entradas=Array.isArray(o.entradas)?o.entradas:[];o.malha=Array.isArray(o.malha)?o.malha:[];o.ocorr=Array.isArray(o.ocorr)?o.ocorr:[];if(!o.estado)o.estado='aberta';return o};
 function setStatus(kind,text){const el=$('#status');if(el)el.innerHTML='<span class="dot '+(kind==='ok'?'':kind==='err'?'e':'p')+'"></span><span>'+esc(text)+'</span>'}
 const Store={
   async fetchAll(){
@@ -794,7 +907,7 @@ function route(){
   }
   const h=location.hash.replace(/^#/,'');
   if(h.startsWith('enc-')){S.view='detail';S.openId=h.slice(4)}
-  else if(h==='stock')S.view='stock';else if(h==='lotes')S.view='lotes';else if(h==='quebras')S.view='quebras';else if(h==='dados')S.view='dados';
+  else if(h==='stock')S.view='stock';else if(h==='lotes')S.view='lotes';else if(h==='quebras')S.view='quebras';else if(h==='defeitos')S.view='defeitos';else if(h==='dados')S.view='dados';
   else{S.view='list';S.openId=null}
   $$('#nav a').forEach(a=>{const on=a.dataset.v===S.view||(S.view==='detail'&&a.dataset.v==='list');if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   lastOpenId=S.view==='detail'?S.openId:null;
@@ -804,9 +917,9 @@ function renderView(){
   if(!S.ready)return;
   if(S.view==='detail'){S.orders.has(S.openId)?renderDetail():(location.hash='#encomendas');return}
   const v=$('#view');
-  ({list:viewList,stock:viewStock,lotes:viewLotes,quebras:viewQuebras,dados:viewDados})[S.view](v);
+  ({list:viewList,stock:viewStock,lotes:viewLotes,quebras:viewQuebras,defeitos:viewDefeitos,dados:viewDados})[S.view](v);
 }
-window.addEventListener('hashchange',route);
+window.addEventListener('hashchange',()=>{S.obsOpen=null;document.documentElement.classList.remove('obs-open');route()});
 
 /* ============ componentes ============ */
 const allClients=()=>[...new Set([...S.orders.values()].map(o=>o.cliente).filter(Boolean))].sort(coll);
@@ -893,10 +1006,10 @@ function renderDetail(keepFocus){
   const o=curOrder();if(!o)return;
   const ae=document.activeElement;if(keepFocus&&ae&&ae.dataset&&ae.dataset.f)focusKey=ae.dataset.f;
   const v=$('#view');
-  v.innerHTML='<a class="back" href="#encomendas">← Encomendas</a><div id="sec-head"></div><div class="stack">'+
-   '<section class="card sec s-dados" id="sec-dados"></section><section class="card sec s-obs" id="sec-obs"></section><section class="card sec s-prev" id="sec-prev"></section><section class="card sec s-art" id="sec-art"></section><section class="card sec s-mov" id="sec-mov"></section><section id="sec-res"></section></div>'+
+  v.innerHTML='<div class="fixtop" id="fixtop"><div id="sec-head"></div><section class="card sec s-dados" id="sec-dados"></section><section class="card sec s-prev" id="sec-prev"></section></div><div class="stack">'+
+   '<section class="card sec s-art" id="sec-art"></section><section class="card sec s-mov" id="sec-mov"></section><section id="sec-res"></section></div><div class="ovl" id="sec-obs"></div>'+
    '<datalist id="dl-cli"></datalist><datalist id="dl-fios"></datalist><datalist id="dl-lotes"></datalist>';
-  renderDados();renderObs();renderHead();renderArt();renderMov();renderRes();fillLists();
+  renderDados();renderObs();renderHead();updObsBadge();document.documentElement.classList.toggle('obs-open',S.obsOpen===o.id);renderArt();renderMov();renderRes();fillLists();
   if(focusKey){const el=$('[data-f="'+focusKey.replace(/"/g,'\\"')+'"]');if(el){el.focus();if(el.select&&el.type==='text'&&!keepFocus)el.select()}focusKey=null}
 }
 
@@ -947,7 +1060,7 @@ document.addEventListener('click',e=>{
   if(b){e.preventDefault();openPick(b);return}
   if(!e.composedPath().some(n=>n&&n.id==='pkpop'))closePk();
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closePk()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePk();if(S.obsOpen)setObs(false)}});
 function fillLists(){
   const o=curOrder();if(!o)return;
   $('#dl-cli').innerHTML=allClients().map(c=>'<option value="'+esc(c)+'">').join('');
@@ -956,15 +1069,18 @@ function fillLists(){
   $('#dl-fios').innerHTML=[...names.values()].sort(coll).map(n=>'<option value="'+esc(n)+'">').join('');
   const lots=new Set();o.entradas.forEach(e=>{if(e.lote)lots.add(e.lote)});
   $('#dl-lotes').innerHTML=[...lots].map(n=>'<option value="'+esc(n)+'">').join('');
+  const dd=$('#dl-def');if(dd)dd.innerHTML=defTipos().map(t=>'<option value="'+esc(t)+'">').join('');
 }
 function renderHead(){
   const o=curOrder(),el=$('#sec-head');if(!el)return;const c=calc(o);
-  el.innerHTML='<div class="pagehead"><div><h1>Enc. '+esc(o.num||'(sem número)')+' <span class="muted" style="font-weight:500">· '+esc(o.cliente||'sem cliente')+'</span></h1>'+
+  el.innerHTML='<div class="pagehead"><a class="back" href="#encomendas" title="Voltar à lista de encomendas" aria-label="Voltar à lista">←</a><div class="ph-t"><h1>Enc. '+esc(o.num||'(sem número)')+' <span class="muted" style="font-weight:500">· '+esc(o.cliente||'sem cliente')+'</span></h1>'+
   '<div class="sub">'+esc(o.artigos.map(a=>a.nome).filter(Boolean).join(' · ')||'Sem artigos')+'</div></div><span class="sp"></span>'+
   '<div class="seg" role="group" aria-label="Estado da encomenda"><button type="button" data-set-est="aberta" aria-pressed="'+(o.estado!=='fechada')+'">Aberta</button><button type="button" data-set-est="fechada" aria-pressed="'+(o.estado==='fechada')+'">Fechada</button></div>'+
   '<button class="btn" type="button" data-print="order">Imprimir encomenda</button>'+
+  '<button class="btn obsb" type="button" data-act="open-obs" id="obsb">Notas e defeitos <span class="bdg" id="obs-n"></span></button>'+
   '<button class="btn danger" type="button" data-act="del-order" id="delo">Eliminar encomenda</button></div>'+
-  (orderIssues(o).length?'<div class="warns" style="margin-bottom:12px"><div class="warn b"><b>Esta encomenda ainda NÃO está gravada.</b> Para gravar, '+orderIssues(o).map(esc).join('; ')+'.</div></div>':'');
+  (orderIssues(o).length?'<div class="warns" style="margin:8px 0"><div class="warn b"><b>Esta encomenda ainda NÃO está gravada.</b> Para gravar, '+orderIssues(o).map(esc).join('; ')+'.</div></div>':'');
+  updObsBadge();
 }
 /* ===== previsão de entrega ===== */
 const pdt=t=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(t||'');return m?new Date(Date.UTC(+m[1],+m[2]-1,+m[3],12)):null};
@@ -1047,12 +1163,36 @@ function renderDados(){
    '<div class="fld"><label>Prazo de entrega</label>'+I('o',o.id,'prazo',o.prazo,{t:'d',label:'Prazo de entrega'})+'</div>'+
    '<div class="fld w2"><label>Notas</label>'+I('o',o.id,'notas',o.notas,{ph:'Observações',label:'Notas'})+'</div></div></div>';
 }
+const DEF_TIPOS=['Furo','Queda de malha','Agulha partida / traço de agulha','Fio grosso ou fino (irregular)','Fio partido / falta de fio','Mancha de óleo','Contaminação (pelo, fibra)','Listras / barrado','Nó ou emenda de fio','Largura ou gramagem fora de tolerância','Paragem da máquina','Outro'];
+const TURNOS=['Manhã','Tarde','Noite'];
+const guessTurno=()=>{const h=new Date().getHours();return h>=6&&h<14?'Manhã':(h>=14&&h<22?'Tarde':'Noite')};
+const MES_ABR=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const mesLab=(m,full)=>{const p=String(m).split('-');return MES_ABR[(+p[1])-1]+(full?' '+p[0]:'')};
+function defTipos(){const M=new Map();DEF_TIPOS.forEach(t=>M.set(key(t),t));const extra=new Map();
+  S.orders.forEach(o=>(o.ocorr||[]).forEach(x=>{const t=String(x.tipo||'').trim();if(t&&!M.has(key(t))&&!extra.has(key(t)))extra.set(key(t),t)}));
+  return [...[...extra.values()].sort(coll),...M.values()]}
 function growObs(el){el.style.height='auto';el.style.height=Math.max(150,el.scrollHeight+2)+'px'}
+function updObsBadge(){const o=curOrder(),b=$('#obs-n');if(!o||!b)return;const n=(o.ocorr||[]).length;b.textContent=n?String(n):(String(o.obs||'').trim()?'•':'');b.style.display=b.textContent?'':'none'}
+function setObs(open){const o=curOrder();if(!o)return;S.obsOpen=open?o.id:null;const box=$('#sec-obs');if(!box)return;box.classList.toggle('open',!!open);document.documentElement.classList.toggle('obs-open',!!open);
+  if(open){growObs($('#o-obs'));const f=$('#o-obs');if(f&&!(o.ocorr||[]).length)setTimeout(()=>f.focus(),30)}else{const b=$('#obsb');if(b)b.focus()}}
 function renderObs(){
   const o=curOrder(),box=$('#sec-obs');if(!o||!box)return;
-  box.innerHTML='<div class="hd"><h2>Notas e observações</h2><span class="muted">Defeitos, comportamento da máquina, dificuldades, indicações para a próxima vez… Grava sozinho.</span></div>'+
-   '<div class="bd"><textarea class="cell obs" id="o-obs" rows="6" data-c="o" data-id="'+esc(o.id)+'" data-p="obs" data-t="t" data-f="'+esc('o:'+o.id+'::obs')+'" aria-label="Notas e observações da produção" placeholder="Ex.: Muito defeito no início da produção (agulhas). A máquina andou direita. Dificuldades com o lote 48699 — fio a partir…">'+esc(o.obs||'')+'</textarea></div>';
-  growObs($('#o-obs'));
+  const oc=o.ocorr||[],arts=o.artigos.map(a=>({v:a.id,l:a.nome||'(sem nome)'}));
+  box.className='ovl'+(S.obsOpen===o.id?' open':'');
+  box.innerHTML='<div class="ovl-bg" data-act="close-obs"></div><div class="ovl-card card sec s-obs" role="dialog" aria-modal="true" aria-label="Notas e defeitos da encomenda"><div class="hd"><h2>Notas e defeitos · Enc. '+esc(o.num||'(sem número)')+'</h2><span class="muted">Grava sozinho. Os defeitos registados alimentam o separador Defeitos.</span><span class="sp"></span><button class="btn sm" type="button" data-act="close-obs">Fechar ✕</button></div>'+
+   '<div class="bd stack"><div class="fld"><label for="o-obs">Notas livres</label><textarea class="cell obs" id="o-obs" rows="6" data-c="o" data-id="'+esc(o.id)+'" data-p="obs" data-t="t" data-f="'+esc('o:'+o.id+'::obs')+'" aria-label="Notas e observações da produção" placeholder="Ex.: A máquina andou direita. Dificuldades com o lote 48699, fio a partir-se muitas vezes. Ajustar a tensão na próxima vez.">'+esc(o.obs||'')+'</textarea></div>'+
+   '<div class="blk blk-oc"><div class="bh"><h3>Registo de defeitos e ocorrências</h3><span class="sp" style="flex:1"></span><button class="btn sm c-dev" type="button" data-add="oc">+ Registar ocorrência</button></div>'+
+   (oc.length?'<div class="tw card" style="box-shadow:none"><table class="ed oc"><thead><tr><th style="width:12%">Data</th><th style="width:9%">Turno</th><th style="width:22%">Tipo de defeito</th><th style="width:17%">Artigo</th><th class="r" style="width:9%">Kg afetados</th><th>Descrição</th><th style="width:4%"></th></tr></thead><tbody>'+
+    oc.map(x=>'<tr class="oc"><td data-l="Data">'+I('x',x.id,'data',x.data,{t:'d',label:'Data'})+'</td>'+
+     '<td data-l="Turno">'+SEL('x',x.id,'turno',x.turno||'',[{v:'',l:'—'},...TURNOS.map(t=>({v:t,l:t}))],{label:'Turno'})+'</td>'+
+     '<td data-l="Tipo de defeito" data-w="1">'+I('x',x.id,'tipo',x.tipo,{list:'dl-def',ph:'Escolha ou escreva',label:'Tipo de defeito'})+'</td>'+
+     '<td data-l="Artigo" data-w="1">'+SEL('x',x.id,'artigoId',x.artigoId||'',[{v:'',l:'— artigo —'},...arts],{label:'Artigo'})+'</td>'+
+     '<td data-l="Kg afetados">'+I('x',x.id,'kg',x.kg,{t:'n',ph:'opcional',label:'Kg afetados'})+'</td>'+
+     '<td data-l="Descrição" data-w="1">'+I('x',x.id,'desc',x.desc,{ph:'O que aconteceu',label:'Descrição'})+'</td>'+
+     '<td><button class="x" type="button" aria-label="Eliminar ocorrência" data-del="oc" data-id="'+esc(x.id)+'">✕</button></td></tr>').join('')+'</tbody></table></div>'
+   :'<div class="empty" style="padding:16px">Sem ocorrências registadas nesta encomenda. Registe cada defeito com a data, o turno e o tipo, para depois ver como evoluem por mês no separador <b>Defeitos</b>.</div>')+'</div>'+
+   '<datalist id="dl-def">'+defTipos().map(t=>'<option value="'+esc(t)+'">').join('')+'</datalist></div></div>';
+  growObs($('#o-obs'));updObsBadge();
 }
 function sumChip(a){const s=a.fios.reduce((t,f)=>t+num(f.pct),0),ok=Math.abs(s-100)<0.05;return '<span class="sumchip '+(ok?'tone-ok':'tone-warn')+'" data-sum="'+esc(a.id)+'">Soma: '+nf(s,0,2)+' %'+(ok?' ✓':'')+'</span>'}
 function renderArt(){
@@ -1121,6 +1261,7 @@ function findTarget(o,el){
   if(c==='f'){const a=o.artigos.find(x=>x.id===id);return a&&a.fios[+el.dataset.i]}
   if(c==='e')return o.entradas.find(x=>x.id===id);
   if(c==='m')return o.malha.find(x=>x.id===id);
+  if(c==='x')return (o.ocorr||[]).find(x=>x.id===id);
 }
 function onChange(el){
   const o=curOrder();if(!o||!el.dataset.c)return;
@@ -1225,6 +1366,11 @@ function openEntDlg(o){
 }
 function onAdd(kind,el){
   const o=curOrder();if(!o)return;
+  if(kind==='oc'){
+    o.ocorr=o.ocorr||[];
+    const x={id:uid(),data:today(),turno:guessTurno(),tipo:'',artigoId:o.artigos.length===1?o.artigos[0].id:'',kg:null,desc:''};
+    o.ocorr.push(x);scheduleSave(o.id);renderObs();
+    const f=$('[data-f="x:'+x.id+'::tipo"]');if(f)f.focus();return}
   if(kind==='art'){const a={id:uid(),nome:'',qtd:null,qprev:2,fios:[{fio:'',pct:100}]};o.artigos.push(a);structural(o,'a:'+a.id+'::nome')}
   else if(kind==='fio'){const a=o.artigos.find(x=>x.id===el.dataset.id);if(!a)return;const rest=Math.max(0,100-a.fios.reduce((s,f)=>s+num(f.pct),0));a.fios.push({fio:'',pct:rest||null});structural(o,'f:'+a.id+':'+(a.fios.length-1)+':fio')}
   else if(kind==='ent'||kind==='dev'){
@@ -1254,10 +1400,12 @@ function onAdd(kind,el){
 }
 function onDel(kind,el){
   const o=curOrder();if(!o)return;const snap=JSON.stringify(o);
+  if(kind==='oc'){o.ocorr=(o.ocorr||[]).filter(x=>x.id!==el.dataset.id);scheduleSave(o.id);renderObs();
+    toast('Ocorrência eliminada',()=>{const r=normalize(JSON.parse(snap));S.orders.set(r.id,r);scheduleSave(r.id);renderDetail()});return}
   if(kind==='ent')o.entradas=o.entradas.filter(x=>x.id!==el.dataset.id);
   else if(kind==='mal')o.malha=o.malha.filter(x=>x.id!==el.dataset.id);
   else if(kind==='fio'){const a=o.artigos.find(x=>x.id===el.dataset.id);if(a)a.fios.splice(+el.dataset.i,1)}
-  else if(kind==='art'){o.malha.forEach(m=>{if(m.artigoId===el.dataset.id)m.artigoId=''});o.artigos=o.artigos.filter(x=>x.id!==el.dataset.id)}
+  else if(kind==='art'){o.malha.forEach(m=>{if(m.artigoId===el.dataset.id)m.artigoId=''});(o.ocorr||[]).forEach(x=>{if(x.artigoId===el.dataset.id)x.artigoId=''});o.artigos=o.artigos.filter(x=>x.id!==el.dataset.id)}
   structural(o);
   toast('Linha eliminada',()=>{const r=normalize(JSON.parse(snap));S.orders.set(r.id,r);scheduleSave(r.id);renderDetail()});
 }
@@ -1403,6 +1551,75 @@ function viewQuebras(v){
   $('#qcli').onchange=e=>{S.f.qcli=e.target.value;viewQuebras(v)};
 }
 
+/* ============ vista: defeitos ============ */
+function ocRows(){
+  const F=S.f,L=[];
+  S.orders.forEach(o=>{if(F.dcli&&o.cliente!==F.dcli)return;
+    (o.ocorr||[]).forEach(x=>{const tur=x.turno||'';if(F.dtur&&tur!==F.dtur)return;
+      const a=o.artigos.find(z=>z.id===x.artigoId),d=x.data||'';
+      L.push({o,x,d,m:d.slice(0,7),tur:tur||'(sem turno)',tipo:String(x.tipo||'').trim()||'(sem tipo)',art:a?(a.nome||'(sem nome)'):'(sem artigo)',kg:num(x.kg)})})});
+  return L;
+}
+function viewDefeitos(v){
+  const F=S.f,all=ocRows();
+  const meses=[...new Set(all.map(r=>r.m).filter(Boolean))].sort().reverse();
+  if(F.dmes&&!meses.includes(F.dmes))F.dmes='';
+  const sel=F.dmes,R=sel?all.filter(r=>r.m===sel):all;
+  const kgm=F.dmet==='kg',fm=n=>kgm?fkg(n):String(n);
+  const tot=R.length,kg=R.reduce((s,r)=>s+r.kg,0),nEnc=new Set(R.map(r=>r.o.id)).size;
+  const group=(arr,kf)=>{const M=new Map();arr.forEach(r=>{const n=kf(r),k=key(n);if(!M.has(k))M.set(k,{nome:n,n:0,kg:0,enc:new Set(),last:''});const g=M.get(k);g.n++;g.kg+=r.kg;g.enc.add(r.o.id);if(r.d>g.last)g.last=r.d});
+    return [...M.values()].sort((a,b)=>(kgm?b.kg-a.kg:0)||b.n-a.n||b.kg-a.kg||coll(a.nome,b.nome))};
+  const T=group(R,r=>r.tipo);
+  let malha=0;S.orders.forEach(o=>{if(F.dcli&&o.cliente!==F.dcli)return;o.malha.forEach(m=>{if(!sel||String(m.data||'').slice(0,7)===sel)malha+=num(m.qtd)})});
+  /* gráfico: últimos 12 meses */
+  const now=new Date(),MS=[];for(let i=11;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);MS.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'))}
+  const mv=m=>{const rs=all.filter(r=>r.m===m);return kgm?rs.reduce((s,r)=>s+r.kg,0):rs.length};
+  const vals=MS.map(mv),max=Math.max(0.0001,...vals);
+  const chart='<div class="cbars" role="group" aria-label="'+(kgm?'Kg afetados':'Ocorrências')+' por mês">'+MS.map((m,i)=>{const val=vals[i],h=val>0?Math.max(3,Math.round(val/max*130)):0,yr=(i===0||m.endsWith('-01'))?'<small>'+m.slice(2,4)+'</small>':'<small>&nbsp;</small>';
+    return '<button type="button" class="cb'+(sel===m?' on':'')+(sel&&sel!==m?' dim':'')+'" data-dmes="'+m+'" title="'+mesLab(m,true)+': '+fm(val)+(kgm?' kg':(val===1?' ocorrência':' ocorrências'))+' (clique para filtrar)" aria-pressed="'+(sel===m)+'"><span class="cw"><span class="cv">'+(val>0?fm(val):'')+'</span><span class="cbar" style="height:'+h+'px"></span></span><span class="cl">'+mesLab(m)+yr+'</span></button>'}).join('')+'</div>';
+  /* matriz tipo × mês (últimos 6) */
+  const M6=MS.slice(-6),inM6=all.filter(r=>M6.includes(r.m));
+  const tipos6=group(inM6,r=>r.tipo).slice(0,8);
+  const cellv=(t,m)=>{const rs=inM6.filter(r=>r.m===m&&key(r.tipo)===key(t));return kgm?rs.reduce((s,r)=>s+r.kg,0):rs.length};
+  const cm=Math.max(0.0001,...tipos6.map(t=>Math.max(...M6.map(m=>cellv(t.nome,m)))));
+  const matrix=tipos6.length?'<div class="card tw"><table class="tbl mx"><thead><tr><th>Tipo de defeito</th>'+M6.map(m=>'<th class="r">'+mesLab(m,true)+'</th>').join('')+'<th class="r">Total</th></tr></thead><tbody>'+
+    tipos6.map(t=>{let sum=0;const cells=M6.map(m=>{const c=cellv(t.nome,m);sum+=c;const a=c>0?Math.round(10+c/cm*38):0;return '<td class="num mxc" style="'+(c>0?'background:color-mix(in srgb,var(--accent) '+a+'%,var(--surface))':'')+'">'+(c>0?fm(c):'·')+'</td>'}).join('');
+      return '<tr><td>'+esc(t.nome)+'</td>'+cells+'<td class="num"><b>'+fm(sum)+'</b></td></tr>'}).join('')+'</tbody></table></div>':'<div class="card"><div class="empty">Sem ocorrências nos últimos 6 meses.</div></div>';
+  /* tabelas */
+  const pct=n=>tot?Math.round(n/tot*100):0;
+  const tabTipo=T.length?'<div class="card tw"><table class="tbl"><thead><tr><th>Tipo de defeito</th><th class="r">Ocorrências</th><th style="width:22%">Peso</th><th class="r">Kg afetados</th><th class="r">Encomendas</th><th>Último</th></tr></thead><tbody>'+
+    T.map(g=>'<tr><td><b>'+esc(g.nome)+'</b></td><td class="num">'+g.n+'</td><td>'+bar(pct(g.n))+'<span class="muted" style="font-size:11.5px">'+pct(g.n)+' %</span></td><td class="num">'+(g.kg>0?fkg(g.kg):'—')+'</td><td class="num">'+g.enc.size+'</td><td>'+esc(fdate(g.last))+'</td></tr>').join('')+
+    '<tr class="tot"><td>Total</td><td class="num">'+tot+'</td><td></td><td class="num">'+(kg>0?fkg(kg):'—')+'</td><td class="num">'+nEnc+'</td><td></td></tr></tbody></table></div>':'<div class="card"><div class="empty">Sem ocorrências para estes filtros.</div></div>';
+  const mini=(titulo,G,lab)=>'<div class="card tw"><div class="hd"><h2>'+titulo+'</h2></div>'+(G.length?'<table class="tbl"><thead><tr><th>'+lab+'</th><th class="r">Ocorrências</th><th class="r">Kg</th></tr></thead><tbody>'+G.slice(0,8).map(g=>'<tr><td>'+(g.html||esc(g.nome))+'</td><td class="num">'+g.n+'</td><td class="num">'+(g.kg>0?fkg(g.kg):'—')+'</td></tr>').join('')+'</tbody></table>':'<div class="empty">—</div>')+'</div>';
+  const porArt=group(R,r=>r.art),porTur=group(R,r=>r.tur);
+  const EM=new Map();R.forEach(r=>{if(!EM.has(r.o.id))EM.set(r.o.id,{nome:r.o.num,n:0,kg:0,html:'<a href="#enc-'+esc(r.o.id)+'">'+esc(r.o.num||'(sem n.º)')+'</a> <span class="muted">'+esc(r.o.cliente||'')+'</span>'});const g=EM.get(r.o.id);g.n++;g.kg+=r.kg});
+  const porEnc=[...EM.values()].sort((a,b)=>b.n-a.n||b.kg-a.kg);
+  /* lista */
+  const LST=[...R].sort((a,b)=>(b.d||'').localeCompare(a.d||''));
+  const csvRows=LST.map(r=>[r.d,r.x.turno||'',r.o.num,r.o.cliente,r.art,r.tipo,r.x.kg==null||r.x.kg===''?'':r.kg,r.x.desc||'']);
+  S.csv={head:['Data','Turno','Encomenda','Cliente','Artigo','Tipo de defeito','Kg afetados','Descrição'],rows:csvRows,name:'defeitos'+(sel?'-'+sel:'')+'.csv'};
+  const lista=LST.length?'<div class="card tw"><table class="tbl"><thead><tr><th>Data</th><th>Turno</th><th>Encomenda</th><th>Artigo</th><th>Tipo</th><th class="r">Kg</th><th>Descrição</th></tr></thead><tbody>'+
+    LST.slice(0,300).map(r=>'<tr data-go="'+esc(r.o.id)+'" tabindex="0"><td>'+esc(fdate(r.d))+'</td><td>'+esc(r.x.turno||'')+'</td><td class="enc"><a href="#enc-'+esc(r.o.id)+'">'+esc(r.o.num)+'</a> <span class="muted">'+esc(r.o.cliente||'')+'</span></td><td><div class="trunc">'+esc(r.art)+'</div></td><td>'+esc(r.tipo)+'</td><td class="num">'+(r.x.kg==null||r.x.kg===''?'—':fkg(r.kg))+'</td><td>'+esc(r.x.desc||'')+'</td></tr>').join('')+'</tbody></table></div>':'';
+  const livres=[...S.orders.values()].filter(o=>String(o.obs||'').trim()&&!(o.ocorr||[]).length&&(!F.dcli||o.cliente===F.dcli)).sort((a,b)=>String(b.data||'').localeCompare(String(a.data||''))).slice(0,25);
+  const secLivres=livres.length?'<div class="card tw"><div class="hd"><h2>Notas livres ainda sem registo de defeitos</h2><span class="muted">Estas encomendas têm texto nas notas mas nenhuma ocorrência registada, por isso não entram nas contas acima.</span></div><table class="tbl"><thead><tr><th>Encomenda</th><th>Nota</th></tr></thead><tbody>'+livres.map(o=>'<tr data-go="'+esc(o.id)+'" tabindex="0"><td class="enc"><a href="#enc-'+esc(o.id)+'">'+esc(o.num)+'</a> <span class="muted">'+esc(o.cliente||'')+'</span></td><td>'+esc(String(o.obs).trim().replace(/\s+/g,' ').slice(0,220))+'</td></tr>').join('')+'</tbody></table></div>':'';
+  const kpi=(l,val,n,cls)=>'<div class="kpi'+(cls?' '+cls:'')+'"><div class="l">'+l+'</div><div class="v">'+val+'</div><div class="n">'+n+'</div></div>';
+  const taxa=(kg>0&&malha>0&&!F.dtur)?fpct(kg/malha*100):'—';
+  v.innerHTML='<div class="pagehead"><div><h1>Defeitos</h1><div class="sub">Ocorrências registadas nas encomendas, por mês e por tipo de defeito</div></div><span class="sp"></span>'+(tot?'<button class="btn" type="button" data-act="csv">Exportar CSV</button>':'')+'</div>'+
+  '<div class="filters"><select id="dmes" aria-label="Mês">'+opts(meses.map(m=>({v:m,l:mesLab(m,true)})),sel,'Todos os meses')+'</select>'+
+  '<select id="dcli" aria-label="Cliente">'+opts(allClients(),F.dcli,'Todos os clientes')+'</select>'+
+  '<select id="dtur" aria-label="Turno">'+opts(TURNOS,F.dtur,'Todos os turnos')+'</select></div>'+
+  (all.length?
+   '<div class="kpis">'+kpi('Ocorrências',tot,sel?mesLab(sel,true):'todos os meses')+kpi('Encomendas afetadas',nEnc,'com pelo menos uma ocorrência')+kpi('Defeito mais frequente',T.length?'<span style="font-size:17px;line-height:1.25;display:block">'+esc(T[0].nome)+'</span>':'—',T.length?T[0].n+(T[0].n===1?' ocorrência':' ocorrências'):'')+kpi('Malha com defeito',taxa,kg>0?fkg(kg)+' kg afetados'+(malha>0?' em '+fkg(malha)+' kg entregues':''):'indique os kg afetados nas ocorrências')+'</div>'+
+   '<div class="card"><div class="hd"><h2>Evolução mensal</h2><span class="sp" style="flex:1"></span><div class="seg" role="group" aria-label="Medida"><button type="button" data-dmet="n" aria-pressed="'+!kgm+'">Nº de ocorrências</button><button type="button" data-dmet="kg" aria-pressed="'+kgm+'">Kg afetados</button></div></div><div class="bd">'+chart+'<p class="muted" style="font-size:12px;margin:8px 0 0">Últimos 12 meses. Clique num mês para ver só esse mês nas tabelas abaixo.</p></div></div>'+
+   '<h3 class="secgap">Por tipo de defeito'+(sel?' · '+mesLab(sel,true):'')+'</h3>'+tabTipo+
+   '<h3 class="secgap">Tipos de defeito mês a mês (últimos 6 meses)</h3>'+matrix+
+   '<div class="two secgap2" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">'+mini('Por artigo',porArt,'Artigo')+mini('Por encomenda',porEnc,'Encomenda')+mini('Por turno',porTur,'Turno')+'</div>'+
+   (lista?'<h3 class="secgap">Todas as ocorrências'+(LST.length>300?' (as 300 mais recentes)':'')+'</h3>'+lista:'')+secLivres
+   :'<div class="card"><div class="bd stack" style="max-width:70ch"><p style="margin:0"><b>Ainda não há ocorrências registadas.</b></p><p style="margin:0" class="muted">Abra uma encomenda e, no quadro <b>Notas e observações</b>, carregue em <b>+ Registar ocorrência</b>. Indique a data, o turno, o tipo de defeito (escolha da lista ou escreva um novo), o artigo e, se souber, os kg afetados. Depois de haver registos, esta página mostra como os defeitos evoluem por mês e quais são os mais frequentes.</p></div></div>'+secLivres);
+  const bind=(id,k)=>{const e=$('#'+id);if(e)e.onchange=ev=>{S.f[k]=ev.target.value;viewDefeitos(v)}};
+  bind('dmes','dmes');bind('dcli','dcli');bind('dtur','dtur');
+}
+
 /* ============ vista: dados ============ */
 function viewDados(v){
   v.innerHTML='<div class="pagehead"><div><h1>Dados e cálculos</h1></div></div><div class="two">'+
@@ -1452,7 +1669,7 @@ function exportCsvMov(){
 }
 
 /* ===== cópia completa em CSV (exportar e importar) ===== */
-const BAK_HEAD=['Registo','ID encomenda','N.º encomenda','Cliente','Ref. cliente','Data encomenda','Estado','Notas','ID linha','ID artigo','Artigo','Qtd (kg)','Quebra prev. (%)','Fio','% no artigo','Guia','Data movimento','Lote','Nota','Paletes','Pesos das paletes (kg)','Prazo de entrega','Produção diária prevista (kg)','Observações'];
+const BAK_HEAD=['Registo','ID encomenda','N.º encomenda','Cliente','Ref. cliente','Data encomenda','Estado','Notas','ID linha','ID artigo','Artigo','Qtd (kg)','Quebra prev. (%)','Fio','% no artigo','Guia','Data movimento','Lote','Nota','Paletes','Pesos das paletes (kg)','Prazo de entrega','Produção diária prevista (kg)','Observações','Data ocorrência','Turno','Tipo de defeito','Kg afetados','Descrição ocorrência'];
 const rawN=v=>(v==null||v==='')?'':String(v).replace('.',',');
 function exportCsvBak(){
   const R=[];
@@ -1465,6 +1682,7 @@ function exportCsvBak(){
     });
     o.entradas.forEach(e=>R.push([e.tipo==='devolucao'?'DEVOLUCAO':'ENTRADA',id,'','','','','','',e.id,'','',rawN(e.qtd),'',e.fio,'',e.guia,e.data,e.lote,e.nota,rawN(e.paletes),Array.isArray(e.pesos)?e.pesos.map(rawN).join(' | '):'']));
     o.malha.forEach(m=>R.push(['MALHA',id,'','','','','','',m.id,m.artigoId,'',rawN(m.qtd),'','','',m.guia,m.data,m.lote,m.nota]));
+    (o.ocorr||[]).forEach(x=>{const r=Array(29).fill('');r[0]='OCORRENCIA';r[1]=id;r[8]=x.id;r[9]=x.artigoId||'';r[24]=x.data||'';r[25]=x.turno||'';r[26]=x.tipo||'';r[27]=rawN(x.kg);r[28]=x.desc||'';R.push(r)});
   });
   const q=x=>{const t=x==null?'':String(x);return /[;"\r\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t};
   saveFile('gestao-fios-copia-completa-'+today()+'.csv','﻿'+[BAK_HEAD].concat(R).map(r=>r.map(q).join(';')).join('\r\n'));
@@ -1492,14 +1710,15 @@ function csvToOrders(txt){
   const dt=v=>{v=String(v||'').trim();const m=v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);return m?m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'):v};
   const M=new Map();
   rows.slice(1).forEach(c=>{
-    const [tp,oid,onum,cli,ref,odata,est,notas,lid,aid,anome,qtd,qprev,fio,pct,guia,mdata,lote,nota,pal,pesosTxt,prazoTxt,prodTxt,obsTxt]=c.map(x=>x==null?'':x);
+    const [tp,oid,onum,cli,ref,odata,est,notas,lid,aid,anome,qtd,qprev,fio,pct,guia,mdata,lote,nota,pal,pesosTxt,prazoTxt,prodTxt,obsTxt,ocData,ocTurno,ocTipo,ocKg,ocDesc]=c.map(x=>x==null?'':x);
     if(!oid)return;
     const t=tp.trim().toUpperCase();
-    if(t==='ENCOMENDA'){M.set(oid,{id:oid,num:onum,cliente:cli,data:dt(odata),ref:ref,estado:(est||'aberta').toLowerCase().startsWith('f')?'fechada':'aberta',notas:notas,obs:obsTxt||'',prazo:dt(prazoTxt)||null,artigos:[],entradas:[],malha:[]});return}
+    if(t==='ENCOMENDA'){M.set(oid,{id:oid,num:onum,cliente:cli,data:dt(odata),ref:ref,estado:(est||'aberta').toLowerCase().startsWith('f')?'fechada':'aberta',notas:notas,obs:obsTxt||'',prazo:dt(prazoTxt)||null,artigos:[],entradas:[],malha:[],ocorr:[]});return}
     const o=M.get(oid);if(!o)return;
     if(t==='ARTIGO'){const ar={id:lid,nome:anome,qtd:num(qtd),qprev:num(qprev),fios:[]};if(String(prodTxt).trim()!=='')ar.prodDia=num(prodTxt);o.artigos.push(ar)}
     else if(t==='FIO'){const a=o.artigos.find(x=>x.id===aid);if(a)a.fios.push({fio:fio,pct:num(pct)})}
     else if(t==='ENTRADA'||t==='DEVOLUCAO'){const en={id:lid,tipo:t==='ENTRADA'?'entrada':'devolucao',guia:guia,data:dt(mdata),fio:fio,lote:lote,qtd:num(qtd),nota:nota};if(String(pal).trim()!=='')en.paletes=num(pal);if(String(pesosTxt).trim()!=='')en.pesos=String(pesosTxt).split('|').map(x=>num(x)).filter(x=>x!=='');o.entradas.push(en)}
+    else if(t==='OCORRENCIA'){o.ocorr.push({id:lid,data:dt(ocData),turno:ocTurno,tipo:ocTipo,artigoId:aid,kg:String(ocKg).trim()===''?null:num(ocKg),desc:ocDesc})}
     else if(t==='MALHA')o.malha.push({id:lid,guia:guia,data:dt(mdata),artigoId:aid,lote:lote,qtd:num(qtd),nota:nota});
   });
   return [...M.values()];
@@ -1616,6 +1835,7 @@ function orderPrintHTML(o){
    '<div class="psub">Impresso em '+E(fdate(today()))+' · Estado: '+(o.estado==='fechada'?'Fechada':'Aberta')+' · Fio devolvido: '+E(d.l)+(d.kg>0?' ('+fkg(d.kg)+' kg por devolver)':'')+'</div>';
   h+='<h2>Dados da encomenda</h2>'+pt(['N.º encomenda','Cliente','Ref. cliente','Data','Prazo de entrega','Notas'],[[E(o.num),E(o.cliente),E(o.ref),E(fdate(o.data)),E(fdate(o.prazo)),E(o.notas)]]);
   if(String(o.obs||'').trim())h+='<h2>Notas e observações</h2><div class="pw" style="white-space:pre-wrap;font-size:11pt">'+E(o.obs)+'</div>';
+  if((o.ocorr||[]).length)h+='<h2>Registo de defeitos e ocorrências</h2>'+pt(['Data','Turno','Tipo de defeito','Artigo','Kg afetados','Descrição'],o.ocorr.map(x=>{const a=o.artigos.find(z=>z.id===x.artigoId);return [E(fdate(x.data)),E(x.turno),E(x.tipo),E(a?a.nome:''),E(x.kg==null||x.kg===''?'':fkg(x.kg)),E(x.desc)]}),[4]);
   {const R=prevEntrega(o,c);const sitT={ok:'Dentro do prazo',atraso:'Atrasado',ultrapassado:'Prazo ultrapassado',concluida:'Entrega concluída',semprazo:'Sem prazo definido',semdados:'Sem dados suficientes',semqtd:'Falta a quantidade'}[R.estado]||'';h+='<div class="pw"><b>Previsão de entrega:</b> '+(R.completa?'concluída em '+E(R.concl?fdate(isoDt(R.concl)):'—'):(R.prev?E(fdate(isoDt(R.prev))):'—'))+' · ritmo médio '+(R.ritmo?fkg(R.ritmo)+' kg/dia útil':'—')+' · '+E(sitT)+'</div>'}
   h+='<h2>Artigos e composição</h2>'+pt(['Artigo','Qtd enc. (kg)','Prod. diária prev. (kg)','Quebra prev.','Composição'],o.artigos.map(a=>[E(a.nome),fkg(num(a.qtd)),num(a.prodDia)>0?fkg(num(a.prodDia)):'—',fpct(num(a.qprev)),a.fios.map(f=>E(f.fio)+' '+nf(num(f.pct),0,2)+' %').join('<br>')]),[1,2,3]);
   h+='<h2>Entradas e devoluções de fio</h2>'+pt(['Tipo','Guia','Data','Fio','Lote','Qtd (kg)','Nota'],o.entradas.map(e=>[e.tipo==='devolucao'?'Devolução':'Entrada',E(e.guia),E(fdate(e.data)),E(e.fio),E(e.lote),fkg(num(e.qtd)),E(e.nota)]),[5]);
@@ -1650,7 +1870,7 @@ root.addEventListener('change',e=>{
   if(t.matches('input[data-act="import"]')){importFile(t.files[0]);t.value='';return}
 });
 root.addEventListener('click',e=>{
-  const b=e.target.closest('[data-act],[data-print],[data-add],[data-del],[data-set-est],[data-est],[data-atr],[data-sest],[data-qtab],[data-qest],[data-go]');if(!b)return;
+  const b=e.target.closest('[data-act],[data-print],[data-add],[data-del],[data-set-est],[data-est],[data-atr],[data-sest],[data-qtab],[data-qest],[data-dmes],[data-dmet],[data-go]');if(!b)return;
   if(b.matches('[data-go]')){if(e.target.closest('a'))return;location.hash='#enc-'+b.dataset.go;return}
   if(b.dataset.print){onPrint(b.dataset.print,b);return}
   if(b.dataset.add){onAdd(b.dataset.add,b);return}
@@ -1661,8 +1881,12 @@ root.addEventListener('click',e=>{
   if('sest' in b.dataset){S.f.sest=b.dataset.sest;viewStock($('#view'));return}
   if(b.dataset.qtab){S.f.qtab=b.dataset.qtab;viewQuebras($('#view'));return}
   if('qest' in b.dataset){S.f.qest=b.dataset.qest;viewQuebras($('#view'));return}
+  if(b.dataset.dmes!=null){S.f.dmes=S.f.dmes===b.dataset.dmes?'':b.dataset.dmes;viewDefeitos($('#view'));return}
+  if(b.dataset.dmet){S.f.dmet=b.dataset.dmet;viewDefeitos($('#view'));return}
   const a=b.dataset.act;
   if(a==='new')newOrder();
+  else if(a==='open-obs')setObs(true);
+  else if(a==='close-obs')setObs(false);
   else if(a==='del-order'){
     if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Confirmar eliminação';setTimeout(()=>{b.classList.remove('arm');b.textContent='Eliminar encomenda'},4000);return}
     const o=curOrder(),snap=JSON.stringify(o);S.orders.delete(o.id);scheduleSave(o.id);location.hash='#encomendas';
