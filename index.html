@@ -319,6 +319,8 @@ td.nec{font-weight:700;color:var(--c-fio)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-pre:#F0A060;--c-pre-soft:#3A230F}}
 :root[data-theme="dark"]{--c-pre:#F0A060;--c-pre-soft:#3A230F}
 .s-prev{--sc:var(--c-pre);--sc-soft:var(--c-pre-soft)}
+.s-obs{--sc:var(--c-dev);--sc-soft:var(--c-dev-soft)}
+textarea.cell.obs{display:block;width:100%;min-height:150px;resize:vertical;line-height:1.55;padding:12px 14px;font-size:14.5px;white-space:pre-wrap}
 #sec-prev .kpi{border-top-color:var(--c-pre)}
 #sec-prev .kpi.ok{border-top-color:var(--ok)}#sec-prev .kpi.bad{border-top-color:var(--bad)}
 #sec-prev .kpi.bad .v{color:var(--bad)}#sec-prev .kpi.ok .v{color:var(--ok)}
@@ -821,7 +823,7 @@ function viewList(v){
   const all=[...S.orders.values()];
   if(!all.length){v.innerHTML='<div class="pagehead"><h1>Encomendas</h1></div>'+empty('Crie a primeira encomenda para lançar artigos, fios, entregas de malha e devoluções.');return}
   const F=S.f,q=key(F.q);
-  const rowsBase=sortedRows(o=>(!F.cli||o.cliente===F.cli)&&(!F.est||o.estado===F.est)&&(!q||key([o.num,o.cliente,o.ref,...o.artigos.map(a=>a.nome)].join(' ')).includes(q)));
+  const rowsBase=sortedRows(o=>(!F.cli||o.cliente===F.cli)&&(!F.est||o.estado===F.est)&&(!q||key([o.num,o.cliente,o.ref,o.obs||'',...o.artigos.map(a=>a.nome)].join(' ')).includes(q)));
   const isLate=r=>{if(r.o.estado==='fechada')return false;const R=prevEntrega(r.o,r.c);return !R.completa&&(R.estado==='atraso'||R.estado==='ultrapassado')};
   const nLate=rowsBase.filter(isLate).length;
   const rows=F.atr?rowsBase.filter(isLate):rowsBase;
@@ -892,9 +894,9 @@ function renderDetail(keepFocus){
   const ae=document.activeElement;if(keepFocus&&ae&&ae.dataset&&ae.dataset.f)focusKey=ae.dataset.f;
   const v=$('#view');
   v.innerHTML='<a class="back" href="#encomendas">← Encomendas</a><div id="sec-head"></div><div class="stack">'+
-   '<section class="card sec s-dados" id="sec-dados"></section><section class="card sec s-prev" id="sec-prev"></section><section class="card sec s-art" id="sec-art"></section><section class="card sec s-mov" id="sec-mov"></section><section id="sec-res"></section></div>'+
+   '<section class="card sec s-dados" id="sec-dados"></section><section class="card sec s-obs" id="sec-obs"></section><section class="card sec s-prev" id="sec-prev"></section><section class="card sec s-art" id="sec-art"></section><section class="card sec s-mov" id="sec-mov"></section><section id="sec-res"></section></div>'+
    '<datalist id="dl-cli"></datalist><datalist id="dl-fios"></datalist><datalist id="dl-lotes"></datalist>';
-  renderDados();renderHead();renderArt();renderMov();renderRes();fillLists();
+  renderDados();renderObs();renderHead();renderArt();renderMov();renderRes();fillLists();
   if(focusKey){const el=$('[data-f="'+focusKey.replace(/"/g,'\\"')+'"]');if(el){el.focus();if(el.select&&el.type==='text'&&!keepFocus)el.select()}focusKey=null}
 }
 
@@ -1044,6 +1046,13 @@ function renderDados(){
    '<div class="fld"><label>Ref. do cliente</label>'+I('o',o.id,'ref',o.ref,{label:'Referência do cliente'})+'</div>'+
    '<div class="fld"><label>Prazo de entrega</label>'+I('o',o.id,'prazo',o.prazo,{t:'d',label:'Prazo de entrega'})+'</div>'+
    '<div class="fld w2"><label>Notas</label>'+I('o',o.id,'notas',o.notas,{ph:'Observações',label:'Notas'})+'</div></div></div>';
+}
+function growObs(el){el.style.height='auto';el.style.height=Math.max(150,el.scrollHeight+2)+'px'}
+function renderObs(){
+  const o=curOrder(),box=$('#sec-obs');if(!o||!box)return;
+  box.innerHTML='<div class="hd"><h2>Notas e observações</h2><span class="muted">Defeitos, comportamento da máquina, dificuldades, indicações para a próxima vez… Grava sozinho.</span></div>'+
+   '<div class="bd"><textarea class="cell obs" id="o-obs" rows="6" data-c="o" data-id="'+esc(o.id)+'" data-p="obs" data-t="t" data-f="'+esc('o:'+o.id+'::obs')+'" aria-label="Notas e observações da produção" placeholder="Ex.: Muito defeito no início da produção (agulhas). A máquina andou direita. Dificuldades com o lote 48699 — fio a partir…">'+esc(o.obs||'')+'</textarea></div>';
+  growObs($('#o-obs'));
 }
 function sumChip(a){const s=a.fios.reduce((t,f)=>t+num(f.pct),0),ok=Math.abs(s-100)<0.05;return '<span class="sumchip '+(ok?'tone-ok':'tone-warn')+'" data-sum="'+esc(a.id)+'">Soma: '+nf(s,0,2)+' %'+(ok?' ✓':'')+'</span>'}
 function renderArt(){
@@ -1443,13 +1452,13 @@ function exportCsvMov(){
 }
 
 /* ===== cópia completa em CSV (exportar e importar) ===== */
-const BAK_HEAD=['Registo','ID encomenda','N.º encomenda','Cliente','Ref. cliente','Data encomenda','Estado','Notas','ID linha','ID artigo','Artigo','Qtd (kg)','Quebra prev. (%)','Fio','% no artigo','Guia','Data movimento','Lote','Nota','Paletes','Pesos das paletes (kg)','Prazo de entrega','Produção diária prevista (kg)'];
+const BAK_HEAD=['Registo','ID encomenda','N.º encomenda','Cliente','Ref. cliente','Data encomenda','Estado','Notas','ID linha','ID artigo','Artigo','Qtd (kg)','Quebra prev. (%)','Fio','% no artigo','Guia','Data movimento','Lote','Nota','Paletes','Pesos das paletes (kg)','Prazo de entrega','Produção diária prevista (kg)','Observações'];
 const rawN=v=>(v==null||v==='')?'':String(v).replace('.',',');
 function exportCsvBak(){
   const R=[];
   [...S.orders.values()].forEach(o=>{
     const id=o.id;
-    R.push(['ENCOMENDA',id,o.num,o.cliente,o.ref,o.data,o.estado,o.notas,'','','','','','','','','','','','','',o.prazo||'','']);
+    R.push(['ENCOMENDA',id,o.num,o.cliente,o.ref,o.data,o.estado,o.notas,'','','','','','','','','','','','','',o.prazo||'','',o.obs||'']);
     o.artigos.forEach(a=>{
       R.push(['ARTIGO',id,'','','','','','',a.id,'',a.nome,rawN(a.qtd),rawN(a.qprev),'','','','','','','','','',rawN(a.prodDia)]);
       a.fios.forEach(f=>R.push(['FIO',id,'','','','','','','',a.id,'','','',f.fio,rawN(f.pct),'','','','']));
@@ -1483,10 +1492,10 @@ function csvToOrders(txt){
   const dt=v=>{v=String(v||'').trim();const m=v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);return m?m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'):v};
   const M=new Map();
   rows.slice(1).forEach(c=>{
-    const [tp,oid,onum,cli,ref,odata,est,notas,lid,aid,anome,qtd,qprev,fio,pct,guia,mdata,lote,nota,pal,pesosTxt,prazoTxt,prodTxt]=c.map(x=>x==null?'':x);
+    const [tp,oid,onum,cli,ref,odata,est,notas,lid,aid,anome,qtd,qprev,fio,pct,guia,mdata,lote,nota,pal,pesosTxt,prazoTxt,prodTxt,obsTxt]=c.map(x=>x==null?'':x);
     if(!oid)return;
     const t=tp.trim().toUpperCase();
-    if(t==='ENCOMENDA'){M.set(oid,{id:oid,num:onum,cliente:cli,data:dt(odata),ref:ref,estado:(est||'aberta').toLowerCase().startsWith('f')?'fechada':'aberta',notas:notas,prazo:dt(prazoTxt)||null,artigos:[],entradas:[],malha:[]});return}
+    if(t==='ENCOMENDA'){M.set(oid,{id:oid,num:onum,cliente:cli,data:dt(odata),ref:ref,estado:(est||'aberta').toLowerCase().startsWith('f')?'fechada':'aberta',notas:notas,obs:obsTxt||'',prazo:dt(prazoTxt)||null,artigos:[],entradas:[],malha:[]});return}
     const o=M.get(oid);if(!o)return;
     if(t==='ARTIGO'){const ar={id:lid,nome:anome,qtd:num(qtd),qprev:num(qprev),fios:[]};if(String(prodTxt).trim()!=='')ar.prodDia=num(prodTxt);o.artigos.push(ar)}
     else if(t==='FIO'){const a=o.artigos.find(x=>x.id===aid);if(a)a.fios.push({fio:fio,pct:num(pct)})}
@@ -1606,6 +1615,7 @@ function orderPrintHTML(o){
   let h='<div class="print-doc"><h1>Encomenda '+E(o.num||'(sem número)')+' · '+E(o.cliente||'sem cliente')+'</h1>'+
    '<div class="psub">Impresso em '+E(fdate(today()))+' · Estado: '+(o.estado==='fechada'?'Fechada':'Aberta')+' · Fio devolvido: '+E(d.l)+(d.kg>0?' ('+fkg(d.kg)+' kg por devolver)':'')+'</div>';
   h+='<h2>Dados da encomenda</h2>'+pt(['N.º encomenda','Cliente','Ref. cliente','Data','Prazo de entrega','Notas'],[[E(o.num),E(o.cliente),E(o.ref),E(fdate(o.data)),E(fdate(o.prazo)),E(o.notas)]]);
+  if(String(o.obs||'').trim())h+='<h2>Notas e observações</h2><div class="pw" style="white-space:pre-wrap;font-size:11pt">'+E(o.obs)+'</div>';
   {const R=prevEntrega(o,c);const sitT={ok:'Dentro do prazo',atraso:'Atrasado',ultrapassado:'Prazo ultrapassado',concluida:'Entrega concluída',semprazo:'Sem prazo definido',semdados:'Sem dados suficientes',semqtd:'Falta a quantidade'}[R.estado]||'';h+='<div class="pw"><b>Previsão de entrega:</b> '+(R.completa?'concluída em '+E(R.concl?fdate(isoDt(R.concl)):'—'):(R.prev?E(fdate(isoDt(R.prev))):'—'))+' · ritmo médio '+(R.ritmo?fkg(R.ritmo)+' kg/dia útil':'—')+' · '+E(sitT)+'</div>'}
   h+='<h2>Artigos e composição</h2>'+pt(['Artigo','Qtd enc. (kg)','Prod. diária prev. (kg)','Quebra prev.','Composição'],o.artigos.map(a=>[E(a.nome),fkg(num(a.qtd)),num(a.prodDia)>0?fkg(num(a.prodDia)):'—',fpct(num(a.qprev)),a.fios.map(f=>E(f.fio)+' '+nf(num(f.pct),0,2)+' %').join('<br>')]),[1,2,3]);
   h+='<h2>Entradas e devoluções de fio</h2>'+pt(['Tipo','Guia','Data','Fio','Lote','Qtd (kg)','Nota'],o.entradas.map(e=>[e.tipo==='devolucao'?'Devolução':'Entrada',E(e.guia),E(fdate(e.data)),E(e.fio),E(e.lote),fkg(num(e.qtd)),E(e.nota)]),[5]);
@@ -1664,6 +1674,7 @@ root.addEventListener('click',e=>{
   else if(a==='export-csv-mov')exportCsvMov();
   else if(a==='csv'&&S.csv){const L=[S.csv.head.join(';')].concat(S.csv.rows.map(r=>r.map(csvCell).join(';')));saveFile(S.csv.name,'﻿'+L.join('\r\n'))}
 });
+root.addEventListener('input',e=>{const t=e.target;if(t.matches&&t.matches('#view textarea.obs')){growObs(t);onChange(t)}});
 root.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&e.target.matches('[data-go]')){location.hash='#enc-'+e.target.dataset.go}
 });
