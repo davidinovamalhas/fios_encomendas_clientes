@@ -1163,7 +1163,7 @@ function renderDados(){
    '<div class="fld"><label>Prazo de entrega</label>'+I('o',o.id,'prazo',o.prazo,{t:'d',label:'Prazo de entrega'})+'</div>'+
    '<div class="fld w2"><label>Notas</label>'+I('o',o.id,'notas',o.notas,{ph:'Observações',label:'Notas'})+'</div></div></div>';
 }
-const DEF_TIPOS=['Furo','Queda de malha','Agulha partida / traço de agulha','Fio grosso ou fino (irregular)','Fio partido / falta de fio','Mancha de óleo','Contaminação (pelo, fibra)','Listras / barrado','Nó ou emenda de fio','Largura ou gramagem fora de tolerância','Paragem da máquina','Outro'];
+const DEF_TIPOS=['Buracos','Malhas Caídas','Agulha Partida','Laçadas','Fios Grossos','Óleo / Contaminações','Nós / Falta Fio','Barrado','Lycra','Outros'];
 const TURNOS=['Manhã','Tarde','Noite'];
 const guessTurno=()=>{const h=new Date().getHours();return h>=6&&h<14?'Manhã':(h>=14&&h<22?'Tarde':'Noite')};
 const MES_ABR=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
@@ -1185,7 +1185,7 @@ function renderObs(){
    (oc.length?'<div class="tw card" style="box-shadow:none"><table class="ed oc"><thead><tr><th style="width:12%">Data</th><th style="width:9%">Turno</th><th style="width:22%">Tipo de defeito</th><th style="width:17%">Artigo</th><th class="r" style="width:9%">Kg afetados</th><th>Descrição</th><th style="width:4%"></th></tr></thead><tbody>'+
     oc.map(x=>'<tr class="oc"><td data-l="Data">'+I('x',x.id,'data',x.data,{t:'d',label:'Data'})+'</td>'+
      '<td data-l="Turno">'+SEL('x',x.id,'turno',x.turno||'',[{v:'',l:'—'},...TURNOS.map(t=>({v:t,l:t}))],{label:'Turno'})+'</td>'+
-     '<td data-l="Tipo de defeito" data-w="1">'+I('x',x.id,'tipo',x.tipo,{list:'dl-def',ph:'Escolha ou escreva',label:'Tipo de defeito'})+'</td>'+
+     '<td data-l="Tipo de defeito" data-w="1">'+SEL('x',x.id,'tipo',x.tipo||'',[{v:'',l:'— escolha o defeito —'},...DEF_TIPOS.map(t=>({v:t,l:t})),...(x.tipo&&!DEF_TIPOS.some(t=>key(t)===key(x.tipo))?[{v:x.tipo,l:x.tipo+' (antigo)'}]:[])],{label:'Tipo de defeito'})+'</td>'+
      '<td data-l="Artigo" data-w="1">'+SEL('x',x.id,'artigoId',x.artigoId||'',[{v:'',l:'— artigo —'},...arts],{label:'Artigo'})+'</td>'+
      '<td data-l="Kg afetados">'+I('x',x.id,'kg',x.kg,{t:'n',ph:'opcional',label:'Kg afetados'})+'</td>'+
      '<td data-l="Descrição" data-w="1">'+I('x',x.id,'desc',x.desc,{ph:'O que aconteceu',label:'Descrição'})+'</td>'+
